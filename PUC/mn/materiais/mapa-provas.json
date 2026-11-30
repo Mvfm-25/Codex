@@ -1,0 +1,433 @@
+{
+  "cadeira": "mn",
+  "fonte": "C:\\Users\\mvfmf\\AppData\\Local\\Temp\\claude\\5e39cbaf0c5a6875\\b02112e1-3669-4688-ae66-a04b8601e0bc\\scratchpad\\mn-cronograma-sarc.txt",
+  "provas": [
+    {
+      "aulas": [
+        {
+          "num": 1,
+          "data": "04/08/2026",
+          "ano": 2026,
+          "descricao": "Apresentação e conteúdos.",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": []
+        },
+        {
+          "num": 2,
+          "data": "06/08/2026",
+          "ano": 2026,
+          "descricao": "Padrão IEEE 754",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula02-2.md"
+          ]
+        },
+        {
+          "num": 3,
+          "data": "11/08/2026",
+          "ano": 2026,
+          "descricao": "Padrão IEEE 754",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": []
+        },
+        {
+          "num": 4,
+          "data": "13/08/2026",
+          "ano": 2026,
+          "descricao": "Padrão IEEE 754",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula04-2.md"
+          ]
+        },
+        {
+          "num": 5,
+          "data": "18/08/2026",
+          "ano": 2026,
+          "descricao": "Equações polinomiais: propriedades",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula05-2.md"
+          ]
+        },
+        {
+          "num": 6,
+          "data": "20/08/2026",
+          "ano": 2026,
+          "descricao": "Equações polinomiais: propriedades",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula06-2.md"
+          ]
+        },
+        {
+          "num": 7,
+          "data": "25/08/2026",
+          "ano": 2026,
+          "descricao": "Solução de equações: bissecção",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": []
+        },
+        {
+          "num": 8,
+          "data": "27/08/2026",
+          "ano": 2026,
+          "descricao": "Solução de equações: secante",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula08-2.md"
+          ]
+        },
+        {
+          "num": 9,
+          "data": "01/09/2026",
+          "ano": 2026,
+          "descricao": "Exercícios",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula09-2.md"
+          ]
+        },
+        {
+          "num": 10,
+          "data": "03/09/2026",
+          "ano": 2026,
+          "descricao": "Solução de equações: Newton",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula10-2.md"
+          ]
+        },
+        {
+          "num": 11,
+          "data": "08/09/2026",
+          "ano": 2026,
+          "descricao": "Exercícios",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": []
+        },
+        {
+          "num": 12,
+          "data": "10/09/2026",
+          "ano": 2026,
+          "descricao": "Solução de equações: Aberth",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": []
+        },
+        {
+          "num": 13,
+          "data": "15/09/2026",
+          "ano": 2026,
+          "descricao": "Sistemas lineares: modelagem e estabilidade",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": []
+        },
+        {
+          "num": 14,
+          "data": "17/09/2026",
+          "ano": 2026,
+          "descricao": "Sistemas lineares: Gauss-Jacobi",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula14-2.md"
+          ]
+        },
+        {
+          "num": 15,
+          "data": "22/09/2026",
+          "ano": 2026,
+          "descricao": "Sistemas lineares: Gauss-Seidel",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula15-2.md"
+          ]
+        },
+        {
+          "num": 16,
+          "data": "24/09/2026",
+          "ano": 2026,
+          "descricao": "Sistemas lineares: aplicações e exemplos",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula16-2.md"
+          ]
+        },
+        {
+          "num": 17,
+          "data": "29/09/2026",
+          "ano": 2026,
+          "descricao": "Sistemas lineares: aplicações e exemplos",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula17.md"
+          ]
+        }
+      ],
+      "nome": "P1",
+      "data": "01/10/2026",
+      "local": ""
+    },
+    {
+      "aulas": [
+        {
+          "num": 19,
+          "data": "06/10/2026",
+          "ano": 2026,
+          "descricao": "Mínimos quadrados",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": []
+        },
+        {
+          "num": 20,
+          "data": "08/10/2026",
+          "ano": 2026,
+          "descricao": "Cadeias de Markov",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": []
+        },
+        {
+          "num": null,
+          "data": "13/10/2026",
+          "ano": 2026,
+          "descricao": "Feriado",
+          "atividade": "Feriado",
+          "recursos": "",
+          "tipo": "logistica",
+          "notas": []
+        },
+        {
+          "num": 21,
+          "data": "15/10/2026",
+          "ano": 2026,
+          "descricao": "Cadeias de Markov + Trabalho",
+          "atividade": "Trabalho",
+          "recursos": "",
+          "tipo": "logistica",
+          "notas": [
+            "aula22.md"
+          ]
+        },
+        {
+          "num": 22,
+          "data": "20/10/2026",
+          "ano": 2026,
+          "descricao": "Semana Acadêmica",
+          "atividade": "Evento Acadêmico",
+          "recursos": "",
+          "tipo": "logistica",
+          "notas": []
+        },
+        {
+          "num": 23,
+          "data": "22/10/2026",
+          "ano": 2026,
+          "descricao": "Semana Acadêmica",
+          "atividade": "Evento Acadêmico",
+          "recursos": "",
+          "tipo": "logistica",
+          "notas": []
+        },
+        {
+          "num": 24,
+          "data": "27/10/2026",
+          "ano": 2026,
+          "descricao": "Exercícios",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula22-2.md"
+          ]
+        },
+        {
+          "num": 25,
+          "data": "29/10/2026",
+          "ano": 2026,
+          "descricao": "Exercícios",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula23-2.md"
+          ]
+        },
+        {
+          "num": 26,
+          "data": "03/11/2026",
+          "ano": 2026,
+          "descricao": "Interpolação: polinômio de Newton",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula25-2.md"
+          ]
+        },
+        {
+          "num": 27,
+          "data": "05/11/2026",
+          "ano": 2026,
+          "descricao": "Interpolação: polinômio de Lagrange",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula26-2.md"
+          ]
+        },
+        {
+          "num": 28,
+          "data": "10/11/2026",
+          "ano": 2026,
+          "descricao": "Exercícios",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula27-2.md"
+          ]
+        },
+        {
+          "num": 29,
+          "data": "12/11/2026",
+          "ano": 2026,
+          "descricao": "Otimização: 1d e gradiente descendente",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": []
+        },
+        {
+          "num": 30,
+          "data": "17/11/2026",
+          "ano": 2026,
+          "descricao": "Diferenciação automática progressiva",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": [
+            "aula28-2.md"
+          ]
+        },
+        {
+          "num": 31,
+          "data": "19/11/2026",
+          "ano": 2026,
+          "descricao": "Diferenciação automática regressiva",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": []
+        },
+        {
+          "num": 32,
+          "data": "24/11/2026",
+          "ano": 2026,
+          "descricao": "Exercícios",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": []
+        },
+        {
+          "num": 33,
+          "data": "26/11/2026",
+          "ano": 2026,
+          "descricao": "Sistemas dinâmicos",
+          "atividade": "Aula",
+          "recursos": "",
+          "tipo": "conteudo",
+          "notas": []
+        }
+      ],
+      "nome": "P2",
+      "data": "01/12/2026",
+      "local": ""
+    },
+    {
+      "nome": "PS",
+      "data": "03/12/2026",
+      "local": "",
+      "aulas": [],
+      "cobre": "todo o conteúdo"
+    },
+    {
+      "nome": "G2",
+      "data": "10/12/2026",
+      "local": "",
+      "aulas": [],
+      "cobre": "todo o conteúdo"
+    }
+  ],
+  "apos_ultima_prova": [
+    {
+      "num": null,
+      "data": "08/12/2026",
+      "ano": 2026,
+      "descricao": "",
+      "atividade": "Aula",
+      "recursos": "",
+      "tipo": "logistica"
+    }
+  ],
+  "notas_sem_data_no_cronograma": [
+    "aula03.md",
+    "aula04.md",
+    "aula05.md",
+    "aula06.md",
+    "aula07.md",
+    "aula09.md",
+    "aula12.md",
+    "aula14.md",
+    "aula15.md",
+    "aula16.md",
+    "aula19.md",
+    "aula20.md",
+    "aula21.md",
+    "aula23.md",
+    "aula24.md",
+    "aula25.md",
+    "aula26.md",
+    "aula27.md",
+    "aula28.md"
+  ],
+  "notas_sem_data_no_cabecalho": []
+}

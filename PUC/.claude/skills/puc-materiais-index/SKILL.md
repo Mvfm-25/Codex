@@ -35,6 +35,11 @@ e metade dos slides da P2. Guia bom depende de material completo, então sincron
 - Reconhece por **SHA-1** arquivos que já existem com outro nome; nunca baixa executáveis
   (`.exe`, `.msi`…). Use `-Ignorar` para livros inteiros e textos de referência enormes.
 - Recursos `nao_arquivo` (links externos, TryHackMe, vídeos) não são baixados — liste-os no índice.
+- **OneDrive/SharePoint do professor** (caso de `mf`, onde até o `pluginfile.php` redireciona para
+  `*.sharepoint.com`) : o `fetch` não segue o redirecionamento, então o script abre o recurso na aba
+  e baixa pelo `download.aspx` do próprio SharePoint. Isso exige o **login Microsoft da PUCRS** no
+  browser do WMux; sem ele o recurso sai como `erro_login_microsoft` — peça ao usuário que faça login
+  nessa aba e rode de novo. É lento (≈1 recurso por 10–20 s): rode em segundo plano.
 - Mostre ao usuário a lista do que será baixado antes de usar `-Baixar` na primeira vez.
 
 ## 2. Extrair o texto (com cache)

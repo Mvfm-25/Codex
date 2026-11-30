@@ -22,6 +22,8 @@
 - P2 — 19/10
 	- [Prova P2 2023/1 (exemplo)](https://moodle.pucrs.br/mod/resource/view.php?id=3927646) — "alta probabilidade de ter semelhança com a P2, mas sem garantias".
 - P3 — 25/11
+- PS — 30/11 · G2 — 07/12
+	- [Guia de revisão da PS](./materiais/PS.md) — todo o conteúdo, com atividades integradas.
 ---
 ### Aulas
 - [Página da disciplina no Moodle](https://moodle.pucrs.br/course/view.php?id=96187)

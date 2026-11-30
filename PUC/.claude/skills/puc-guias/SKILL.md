@@ -73,7 +73,20 @@ Siga a estrutura de `references/estrutura-guia.md` (leia agora). Pontos que faze
     `python -I <skill>/../puc-verificar-guias/scripts/cripto_calc.py rsa 11 23 3 42` (veja `--help`)
   Grave os arquivos de teste no scratchpad. Se a ferramenta discordar do que você escreveu, a
   ferramenta costuma estar certa — investigue antes de publicar.
-- Gabarito em blocos `<details><summary>A1</summary> … </details>` para o aluno tentar antes.
+- Gabarito em blocos `<details><summary>A1 — <tema></summary> … </details>` para o aluno tentar antes.
+- **Gabarito explicativo e auto-referencial** (padrão aprovado em `mn/materiais/P2.md`): o gabarito
+  é onde o aluno aprende a técnica, não só onde confere o número. Cada resposta:
+  1. **abre com a receita usada** — "**Receita :** §3.2 (diferenças divididas), mesmo formato do
+     exemplo da [Aula23-2](../aula23-2.md)" —, remetendo à seção do próprio guia, à nota da aula e
+     ao slide/exemplo resolvido de mesma estrutura;
+  2. **mostra cada passo com o porquê** (de onde sai cada número, que regra se aplica — em tabela,
+     uma coluna "regra (§x.y)" ajuda), não só os resultados intermediários;
+  3. **inclui uma conferência** (substituir de volta, somar 1, derivada analítica, outro método) e
+     aponta o **erro mais comum** daquela conta e a seção que o previne;
+  4. **interpreta o resultado** (o que o número significa, quando o método falha, ligação com outro
+     tópico do guia) e **remete a outras atividades** do guia quando elas se completam ("ver B1 b").
+  Na dissertativa, cada item começa com "Ver §…" e cita o material. Referências a seções do guia
+  são texto simples ("§3.2"); links só para arquivos (notas, slides, listas, trabalhos).
 - Links relativos a `materiais/` (`../aula03.md`, `../atividades/x.pdf`); nomes com espaço ou
   parênteses entre `<…>`. Grave em UTF-8 com a ferramenta Write.
 

@@ -14,6 +14,13 @@
 - [Trabalho sobre sistemas lineares — 2026/2](https://moodle.pucrs.br/mod/assign/view.php?id=3781170)
 	- Enunciado em `t2.pdf` no Moodle. Entrega **15/10, 23:55**.
 ---
+### Provas
+- [Materiais por Prova](./materiais/materiais-index.md)
+	- Conteúdo, aulas & materiais associados a cada prova (P1, P2; PS & G2 cobrem tudo).
+- P1 — 01/10 · P2 — 01/12 · PS — 03/12 · G2 — 10/12
+- [G2 2026/1 com gabarito](./provas/p1-2026-2/)
+	- Prova-exemplo : 7 questões curtas sobre o semestre inteiro.
+---
 ### **Aulas**
 - [Página da disciplina no Moodle](https://moodle.pucrs.br/course/view.php?id=96346)
 	- Cards : Padrão IEEE, Solução de equações, Sistemas lineares, Cadeias de Markov, Interpolação, Otimização e Diferenciação, Sistemas dinâmicos e Listas de exercícios.

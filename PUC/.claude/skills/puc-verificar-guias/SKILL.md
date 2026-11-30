@@ -64,6 +64,10 @@ sem copiar a resposta do guia para a ferramenta:
   `exercicios` do `materiais/.cache/manifest.json` para achar e comparar.
 - A notação deve ser a do professor (nomes de funções, mnemônicos, formato de tabela).
 - O "formato da prova" no topo do guia deve bater com a prova-exemplo.
+- Gabarito no padrão explicativo (`puc-guias`, item "Gabarito explicativo e auto-referencial"):
+  cada resposta abre com "**Receita :** §…", explica cada passo, traz conferência e remissões. As
+  referências "§x.y" têm de apontar para seções que existem no guia e tratam daquele assunto —
+  confira-as depois de renumerar seções.
 
 ## 4. Relatório
 

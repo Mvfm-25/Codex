@@ -2,6 +2,7 @@
 ## Professor : [Júlio Henrique Machado]()
 ---
 ### Provas / Trabalhos
+- [Materiais por Prova](./materiais/materiais-index.md) — o que estudar para cada prova, com guias da [P1](./materiais/P1.md) e da [P2](./materiais/P2.md).
 - A média de G1 é calculada por :
 	- **$(P1 + P2 + MT) / 3$**
 - [T1](https://moodle.pucrs.br/mod/assign/view.php?id=3903823)

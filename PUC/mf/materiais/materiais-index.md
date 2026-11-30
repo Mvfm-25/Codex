@@ -1,0 +1,107 @@
+# Métodos Formais para Computação — Materiais por Prova
+## Conteúdo de cada avaliação segundo o [Cronograma do Semestre](https://sarc.pucrs.br/Default/Export.aspx?id=77616be2-0972-4859-a062-15e9980a0738&ano=2026&sem=2)
+---
+### Avaliação
+- **$G1 = (P1 + P2 + MT) / 3$** — P1 em 22/09, P2 em 01/12. MT = média dos trabalhos (T1 e T2).
+- **PS (03/12)** & **G2 (10/12)** — cobrem **todo** o conteúdo abaixo.
+- [Mapa de provas](./mapa-provas.md) — recorte aula a aula e observações das provas-exemplo.
+- [Plano de Ensino](../atividades/plano.pdf)
+---
+### Guias de estudo
+- [P1](./P1.md) — Especificação em lógica de predicados, conjuntos indutivos, equações recursivas (ℕ, listas, árvores), recursão na cauda, provas por indução e indução estrutural, Isabelle. P1 real (Q1–Q4) e Revisão para P1 comentadas + 9 atividades com gabarito.
+- [P2](./P2.md) — Triplas e cálculo de Floyd-Hoare, invariantes de laço, correção parcial/total e terminação, Dafny (arrays, sequências, multiconjuntos, classes com `Valid`/`Repr`), Kripke, LTL, CTL, NuSMV. Revisão para P2 resolvida com o raciocínio, listas sem gabarito (Dafny 5, NuSMV) resolvidas + 11 atividades com gabarito.
+---
+### P1 — 22/09
+**Especificação, Conjuntos Indutivos, Equações Recursivas, Provas por Indução & Isabelle**
+- Introdução a métodos formais (04/08 – 06/08)
+	- [Aula01](../aula01.md) — Aula introdutória da disciplina : verificação × validação, técnicas de V&V, Ariane 5, Therac-25, Pentium FDIV.
+	- [Aula02](../aula02.md) — Revisão de lógica de predicados, sendo específico com o cliente & design by contract (o ponto médio).
+	- [Introdução (slides)](../atividades/introducao.pdf)
+	- [The Bug That Destroyed a Rocket (Ben-Ari)](../atividades/p58-ben-ari.pdf)
+	- *Rigorous Software Development, cap. 1–2* — 20,9 MB, não baixado : [no Moodle](https://moodle.pucrs.br/mod/resource/view.php?id=3789227).
+	- No Moodle (links externos) : 15 "Motivações" — AWS (vídeo, artigos, Provable Security, Encryption SDK em Dafny), seL4, CompCert, Cedar, NASA, OpenJDK sort, Ethereum 2.0 em Dafny, lista de empresas que usam métodos formais.
+- Revisão de lógica & especificação (11/08)
+	- [Conceitos essenciais (conjuntos, relações, lógica)](../atividades/RevisaoLogica.pdf)
+	- [Lógica proposicional — sintaxe](../atividades/logicaProposicional_sintaxe.pdf) · [semântica](../atividades/logicaProposicional_semantica.pdf)
+	- [Lógica de predicados — sintaxe](../atividades/logicaPredicados_sintaxe.pdf) · [semântica](../atividades/logicaPredicados_semantica.pdf)
+	- [Exercícios — asserções lógicas](../atividades/ExerciciosEspecificacao.pdf) · [respostas](../atividades/ExerciciosEspecificacao_respostas.pdf)
+	- *Aula de 11/08 sem anotações.*
+- Conjuntos indutivos & equações recursivas (13/08 – 18/08)
+	- [Aula05](../aula05.md) — Exercícios de **conjuntos indutivos & equações recursivas** — axiomas, regras de inferência e os três passos (base, indução e fecho).
+	- [Conjuntos Indutivos](../atividades/ConjuntosIndutivos.pdf) · [exercícios](../atividades/ExerciciosConjuntosIndutivos.pdf) · [respostas](../atividades/ExerciciosConjuntosIndutivos_respostas.pdf)
+	- [Especificações recursivas](../atividades/FormalizacaoAlgoritmos_Recursao.pdf) · [exercícios parte 1](../atividades/ExerciciosFormalizacaoAlgoritmosRecursao.pdf) · [respostas](../atividades/ExerciciosFormalizacaoAlgoritmosRecursao_respostas.pdf)
+	- *Aula de 13/08 sem anotações.*
+- Estudos de caso : listas & árvores (20/08 – 27/08)
+	- [Aula08](../aula08.md) — Definições **indutivas & recursivas sobre listas** — regra da lista vazia e do construtor `E : L`.
+	- [Especificações recursivas — listas](../atividades/FormalizacaoAlgoritmos_Recursao2.pdf) · [exercícios parte 2](../atividades/ExerciciosFormalizacaoAlgoritmosRecursao2.pdf) · [respostas](../atividades/ExerciciosFormalizacaoAlgoritmosRecursao2_respostas.pdf)
+	- [Especificações recursivas — árvores binárias](../atividades/FormalizacaoAlgoritmos_Recursao3.pdf) · [exercícios parte 3](../atividades/ExerciciosFormalizacaoAlgoritmosRecursao3.pdf) · [respostas](../atividades/ExerciciosFormalizacaoAlgoritmosRecursao3_respostas.pdf)
+	- *Aula de 20/08 sem anotações; 25/08 foi a aula inaugural da Politécnica.*
+- Provas por indução (01/09 – 03/09)
+	- [Provas indutivas de especificações recursivas](../atividades/ProvasIndutivas_EspecificaçõesRecursivas.pdf)
+	- [Indução estrutural sobre listas](../atividades/ProvasIndutivas_EspecificaçõesRecursivas_Listas.pdf) · [sobre árvores](../atividades/ProvasIndutivas_EspecificaçõesRecursivas_Arvores.pdf)
+	- [Exercícios — provas de especificações recursivas](../atividades/ExerciciosCorrecaoInducaoMatematica.pdf) · [respostas](../atividades/ExerciciosCorrecaoInducaoMatematica_respostas.pdf)
+	- *Mathematics for Computer Science* (livro, ignorado no download) : [no Moodle](https://moodle.pucrs.br/mod/resource/view.php?id=3789262).
+	- *Aulas de 01/09 e 03/09 sem anotações.*
+- Prova interativa de teoremas — Isabelle (08/09 – 15/09)
+	- [Aula11](../aula11.md) — Introdução ao provador de teoremas **Isabelle** — arquivos `.thy`, `datatype nat` (`0 | Suc`) e definições `primrec` / `fun`.
+	- [Aula13](../aula13.md) — Aula de atividades — funções recursivas (POT2, FAT, FIB, SOMA, MULT) e prova por indução em Isabelle, com caso base e passo indutivo.
+	- Exemplos : [intro.thy](../atividades/intro.thy) · [exemplos.thy](../atividades/exemplos.thy) · [provas.thy (Moodle)](../atividades/moodle-3789272-provas.thy) · [listas.thy](../atividades/listas.thy) · [arvores.thy](../atividades/arvores.thy) · [provas.thy (sua versão)](../atividades/provas.thy)
+	- [Exercícios — provas em Isabelle](../atividades/ExerciciosIsabelle.pdf) · [parte 2](../atividades/ExerciciosIsabelle2.pdf) (sem respostas no Moodle)
+	- No Moodle (links externos) : Isabelle, Archive of Formal Proofs.
+	- *Aula de 10/09 sem anotações.*
+- Revisão (17/09)
+	- [Aula14](../aula14.md) — Revisão para a P1 — definição indutiva de árvores "natalinas", especificação recursiva de `max` com pré/pós-condições e prova por indução.
+	- [Exercícios para P1](../atividades/RevisaoP1.pdf) · [respostas](../atividades/revisao_p1_gabarito.pdf)
+- Trabalho 1 (entrega 29/09) — provas por indução sobre `cat`/`reverso` em Isabelle/Isar : [enunciado](../atividades/t1_2026_2.pdf) · [arquivo base](../atividades/T1_2026_2.thy)
+- **Dicas do Júlio :** a sintaxe do Isabelle "só serve para os trabalhos" — na prova a indução é escrita à mão ([Aula13](../aula13.md)). "Não ignora o teste, pois ele mostra falhas na especificação" ([Aula14](../aula14.md)).
+- Prova exemplo : a própria P1 2026/2, corrigida na [Aula20](../aula20.md) — definição indutiva (mesmo nº de 0s e 1s), pré/pós de `absoluto` e `remover`, equações `dobra`/`get` sobre listas, indução em $f(1,k) = k + 2$.
+---
+### P2 — 01/12
+**Lógica de Floyd-Hoare, Invariantes, Correção & Terminação, Dafny & Verificação de Modelos**
+- Lógica de Hoare & invariantes de laço (24/09 – 01/10)
+	- [Aula17](../aula17.md) — **Lógica de Floyd-Hoare** — triplas `(|P|) C (|Q|)`, linguagem imperativa simplificada, pré-condição mais fraca e introdução ao **Dafny**.
+	- [Lógica de Hoare (parte 1)](../atividades/LogicaDeHoare.pdf) · [parte 2 (while, arrays)](../atividades/LogicaDeHoare2.pdf)
+	- Respostas : [exercícios 1](../atividades/LogicaDeHoare1_exercicios_respostas.pdf) · [exercícios 2](../atividades/LogicaDeHoare2_exercicios_respostas.pdf)
+	- [Invariantes de laço](../atividades/FormalizacaoAlgoritmos_InvariantesLaco.pdf) · [exercícios](../atividades/ExerciciosFormalizacaoAlgoritmosInvariantes.pdf) · [respostas](../atividades/ExerciciosFormalizacaoAlgoritmosInvariantes_gabarito.pdf)
+	- Exemplos Dafny : [lógica de Floyd-Hoare](../atividades/hoare.zip) · [invariantes de laço](../atividades/invariantes.zip)
+	- *Aulas de 24/09 e 01/10 sem anotações.*
+- Correção parcial, total & terminação; Dafny (06/10)
+	- [Correção e Terminação](../atividades/CorrecaoTerminacao.pdf) · [exercícios](../atividades/ExerciciosCorrecaoTerminacao.pdf) · [respostas](../atividades/ExerciciosCorrecaoTerminacao_gabarito.pdf)
+	- Exemplos Dafny : [introdução](../atividades/introducao.zip) · [terminação](../atividades/terminacao.zip)
+	- [Exercícios — programação e verificação com Dafny](../atividades/ExerciciosDafny1.pdf) · [respostas](../atividades/exercicios_introducao.zip)
+	- [Leino — Accessible software verification with Dafny](../atividades/ieeesoftwaredafny2017.pdf)
+	- No Moodle (links externos) : site, manual de referência, repositório e bibliotecas do Dafny, template de Codespaces, tutoriais, Software Foundations, OpenJML, VerifyThis 2021, estudos de caso da AWS.
+	- *Aula de 06/10 sem anotações.*
+- Coleções Dafny : arrays, sequências, conjuntos (08/10 – 27/10)
+	- [Aula20](../aula20.md) — Correção da P1 e **arrays no Dafny**.
+	- [Aula24](../aula24.md) — (início) conjuntos & multiconjuntos : `OrdenadoCrescente`, `Permutacao` com `multiset`.
+	- Arrays : [exemplos](../atividades/ExemplosArrays.zip) · [Exercícios Dafny 2](../atividades/ExerciciosDafny2.pdf) · [respostas](../atividades/exercicios_arrays.zip)
+	- Sequências : [exemplos](../atividades/colecoes_sequences.zip) · [Exercícios Dafny 3](../atividades/ExerciciosDafny3.pdf) · [respostas](../atividades/exercicios_sequences.zip)
+	- Conjuntos & multiconjuntos : [exemplos](../atividades/colecoes_conjuntos.zip) · [Exercícios Dafny 4](../atividades/ExerciciosDafny4.pdf) · [respostas](../atividades/exercicios_conjuntos.zip) (`ExerciciosDafny4-1.pdf` é cópia idêntica)
+	- *Aulas de 15/10 e 27/10 sem anotações.*
+- Orientação a objetos em Dafny (29/10 – 10/11)
+	- [Aula24](../aula24.md) — **Classes & objetos** : construtores, `modifies`, `old`, interface com campos `ghost` e `Valid()`.
+	- [Aula25](../aula25.md) — Contador com células, **frames dinâmicos** (`Repr`) e especificação da **fila limitada**.
+	- [Aula26](../aula26.md) — Exercícios : árvore binária de busca (`Mapa`, `Repr`, predicado `Menor`), ContaCorrente e somatório com `seq`.
+	- [Exemplos — tipos indutivos](../atividades/tiposindutivos.zip) · [classes, parte 1](../atividades/classes_parte1.zip) · [classes, parte 2](../atividades/classes_parte2.zip) (extraído em [classes_parte2/](../atividades/classes_parte2/FilaLimitada.dfy) : filas limitadas v1–v3, fila encadeada, árvore binária de busca)
+	- [Exercícios — classes em Dafny](../atividades/ExerciciosDafny5.pdf) (sem respostas no Moodle; Q1–Q3 resolvidas no [guia da P2](./P2.md))
+	- *Aula de 05/11 sem anotações.*
+- Verificação de modelos & lógica temporal (12/11 – 24/11)
+	- [Verificação de modelos e lógica temporal](../atividades/verificacaomodelos.pdf) — Kripke, LTL, CTL, segurança/vivacidade/justiça.
+	- [Exercícios — modelos e lógica temporal](../atividades/ExerciciosLogicaTemporal.pdf) · [respostas](../atividades/ExerciciosLogicaTemporal_resposta.pdf)
+	- [Exemplos NuSMV](../atividades/exemplosNusmv.zip) · [Exercícios — NuXMV/NuSMV/Fasten](../atividades/ExerciciosNusmv.pdf) (sem respostas no Moodle; Q1–Q3 resolvidas no [guia da P2](./P2.md))
+	- No Moodle (links externos) : FASTEN, NuXMV, NuSMV, Spin, TLA+, Alloy, P, Kani, Groove; tutorial NuSMV/NuXMV.
+	- *Aulas de 12/11, 17/11, 19/11 e 24/11 sem anotações.*
+- Revisão (26/11) — [Exercícios para P2](../provas/p2/revisao_p2.pdf) · [respostas](../atividades/revisao_p2_gabarito.pdf)
+- Trabalho 2 (entrega 26/11) — classe `DequeCircular` em Dafny sobre array circular : [enunciado](../atividades/t2_2026_2.pdf)
+- **Dicas do Júlio :** "Na prova, as listinhas vão ser a base. Só não vai cobrar a sintaxe do Dafny" ([Aula26](../aula26.md)). Questões no estilo ContaCorrente : invariante da classe + pré/pós de cada método.
+- Prova exemplo : a Revisão para P2 — wp de Hoare, `sqr` (invariante, variante, cauda), `pertence`, Kripke + LTL, CTL. Sem questão de classes Dafny.
+---
+### Material complementar
+- [Adições IA](../IA/adicoes.md) — Aulas 01–13.
+---
+### Lacunas
+- Aulas sem nota — P1 : 11/08, 13/08, 20/08, 01/09, 03/09, 10/09. P2 : 24/09, 01/10, 06/10, 15/10, 27/10, 05/11 e **toda a verificação de modelos** (12/11 – 26/11). O guia da P2 cobre esses temas pelos slides.
+- A [Aula05](../aula05.md) aponta para `atividades/exind.pdf` e `atividades/exrec.pdf`, que não existem : o material correspondente é `ExerciciosConjuntosIndutivos.pdf` e `ExerciciosFormalizacaoAlgoritmosRecursao.pdf`.
+- As notas Aula24–26 ainda não estão no `mf-index.md` (rode a atualização de índices).
+- Não há Dafny, Isabelle nem NuSMV instalados nesta máquina : os gabaritos dos guias foram conferidos por scripts próprios (força bruta e verificador de Kripke), não pelas ferramentas oficiais.

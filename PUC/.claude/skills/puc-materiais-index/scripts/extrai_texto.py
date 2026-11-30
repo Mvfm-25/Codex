@@ -74,10 +74,21 @@ def compacta(texto: str) -> str:
     return "\n".join(linhas).strip() + "\n"
 
 
+def _acha_pdftotext() -> str | None:
+    # No Windows o Git for Windows já traz o poppler em mingw64/bin, fora do PATH.
+    for cand in (shutil.which("pdftotext"),
+                 r"C:\Program Files\Git\mingw64\bin\pdftotext.exe",
+                 r"C:\Program Files (x86)\Git\mingw64\bin\pdftotext.exe"):
+        if cand and Path(cand).exists():
+            return cand
+    return None
+
+
 def de_pdf(p: Path) -> str:
-    if not shutil.which("pdftotext"):
+    exe = _acha_pdftotext()
+    if not exe:
         raise RuntimeError("pdftotext não encontrado (instale poppler)")
-    r = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(p), "-"],
+    r = subprocess.run([exe, "-layout", "-enc", "UTF-8", str(p), "-"],
                        capture_output=True, timeout=120)
     if r.returncode != 0:
         raise RuntimeError(r.stderr.decode("utf-8", "replace")[:200])

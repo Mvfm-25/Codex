@@ -37,7 +37,41 @@ function Go($url) {
   Invoke-WMux 'browser.waitfor' @{ caller = $me; loadState = 'complete'; timeout = 20000 } | Out-Null
   Start-Sleep -Milliseconds 1200
 }
-function Eval($js) { return (Invoke-WMux 'browser.eval' @{ caller = $me; js = $js }).result.result }
+function Eval($js) { return (Invoke-WMux 'browser.eval' @{ caller = $me; js = $js; awaitPromise = $true }).result.result }
+
+# Recursos guardados no OneDrive do professor: o view.php redireciona para *.sharepoint.com, que
+# exige o login Microsoft da PUCRS no browser do WMux. Abre o recurso na aba e baixa pelo
+# download.aspx do próprio SharePoint (mesma origem). Devolve {ok,tipo,nome,b64}, 'login' ou $null.
+function SharePointFetch($rid) {
+  Go "https://moodle.pucrs.br/mod/resource/view.php?id=$rid"
+  # recursos em modo "embutir/abrir" ficam no view.php com um link pluginfile — que é um alias do OneDrive
+  $pf = Eval "(() => { if (!location.host.includes('moodle')) return ''; const e = [...document.querySelectorAll('#region-main a, #region-main object, #region-main iframe, #region-main embed')].map(x => x.href || x.data || x.src || '').find(u => /pluginfile\.php/.test(u)); return e ? e.replace(/^http:/, 'https:') : ''; })()"
+  if ($pf) { Go $pf }
+  $js = @"
+(async () => {
+  if (location.host.includes('login.microsoftonline')) return 'login';
+  if (!location.host.includes('sharepoint')) return '';
+  const q = new URL(location.href).searchParams;
+  const id = q.get('id') || (q.get('sourcedoc') ? '' : decodeURIComponent(location.pathname));
+  if (!id || !id.includes('/Documents/')) return '';
+  const base = id.split('/Documents/')[0];
+  const r = await fetch(base + '/_layouts/15/download.aspx?SourceUrl=' + encodeURIComponent(id), {credentials: 'include'});
+  const tam = +(r.headers.get('content-length') || 0);
+  if (tam > $MaxMB * 1048576) return JSON.stringify({grande: tam});
+  const b = new Uint8Array(await r.arrayBuffer());
+  if (b.length > $MaxMB * 1048576) return JSON.stringify({grande: b.length});
+  let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return JSON.stringify({ok: r.ok, tipo: r.headers.get('content-type'), nome: id.split('/').pop(), b64: btoa(s)});
+})()
+"@
+  for ($k = 0; $k -lt 8; $k++) {          # o SharePoint leva alguns segundos para assentar a URL
+    Start-Sleep -Seconds 2
+    $raw = Eval $js
+    if ($raw -eq 'login') { return 'login' }
+    if ($raw) { try { return ($raw | ConvertFrom-Json) } catch {} }
+  }
+  return $null
+}
 
 # hashes dos arquivos locais
 $sha = [System.Security.Cryptography.SHA1]::Create()
@@ -63,7 +97,20 @@ try {
       if ($r.href -notmatch 'mod/resource/') { $item.status = 'nao_arquivo'; [void]$res.Add($item); continue }
       $jsF = @"
 (async () => {
-  const r = await fetch('https://moodle.pucrs.br/mod/resource/view.php?id=$rid&redirect=1', {credentials: 'include'});
+  // &redirect=1 às vezes manda para http:// (conteúdo misto, bloqueado): acha o pluginfile na página
+  let alvo = 'https://moodle.pucrs.br/mod/resource/view.php?id=$rid&redirect=1';
+  try {
+    const pv = await fetch('https://moodle.pucrs.br/mod/resource/view.php?id=$rid', {credentials: 'include'});
+    if ((pv.headers.get('content-type') || '').includes('html')) {
+      const d = new DOMParser().parseFromString(await pv.text(), 'text/html');
+      const e = [...d.querySelectorAll('a, object, iframe, embed')].map(x => x.getAttribute('href') || x.getAttribute('data') || x.getAttribute('src') || '').find(u => /pluginfile\.php/.test(u));
+      if (e) alvo = e.replace(/^http:/, 'https:');
+    } else if (pv.ok) alvo = pv.url.replace(/^http:/, 'https:');
+  } catch (e) { return ''; }   // redireciona para fora (OneDrive): o fallback cuida
+  // até o pluginfile pode ser um "alias" de repositório OneDrive (caso de mf): sem try, a
+  // promise rejeitada fazia o eval esperar o timeout em cada recurso
+  let r;
+  try { r = await fetch(alvo, {credentials: 'include'}); } catch (e) { return ''; }
   const tam = +(r.headers.get('content-length') || 0);
   if (tam > $MaxMB * 1048576) return JSON.stringify({grande: tam});
   const cd = r.headers.get('content-disposition') || '';
@@ -78,7 +125,16 @@ try {
 })()
 "@
       try {
-        $o = (Eval $jsF) | ConvertFrom-Json
+        $o = $null
+        $raw = Eval $jsF
+        if ($raw) { try { $o = $raw | ConvertFrom-Json -ErrorAction Stop } catch {} }
+        if (-not $o -or (-not $o.grande -and -not $o.b64) -or $o.tipo -match 'text/html') {
+          # Fallback OneDrive/SharePoint: o fetch não segue o redirecionamento cross-origin.
+          $sp = SharePointFetch $rid
+          if ($sp -eq 'login') { $item.status = 'erro_login_microsoft'; [void]$res.Add($item); continue }
+          if ($sp) { $o = $sp }
+        }
+        if (-not $o) { throw 'sem_resposta' }
         if ($o.grande) { $item.status = 'grande'; $item.arquivo = "$([math]::Round($o.grande/1MB,1)) MB"; [void]$res.Add($item); continue }
         if (-not $o.ok -or $o.tipo -match 'text/html') { $item.status = 'erro'; [void]$res.Add($item); continue }
         $bytes = [Convert]::FromBase64String($o.b64)

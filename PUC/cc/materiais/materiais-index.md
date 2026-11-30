@@ -9,6 +9,7 @@
 - [P1](./P1.md) — Revisão LF, léxico (ER, AFD, JFlex), ASDR, First/Follow, LL(1), tratamento de erros. JSON da P1 2014/1 resolvido + 8 atividades com gabarito.
 - [P2](./P2.md) — LR(0)/SLR/CLR/LALR, BYACC/J, TDS (SDD/SDT), tabela de símbolos, escopos & tipos. P2 2023/1 resolvida + 7 atividades com gabarito.
 - [P3](./P3.md) — RI, ambiente de execução, máquina de pilha, geração de expressões/controle/subprogramas, x86 do exemploGC, semântica OO. Questões 3 & 4 da P3 2024/2 resolvidas + 8 atividades com gabarito.
+- [PS](./PS.md) — Revisão integrada de todo o semestre : mapa das fases, ideias que se repetem (fatoração, dangling else, três pilhas, herdado×sintetizado, TS), um exemplo que passa por todas as fases, 9 atividades que misturam tópicos com gabarito e cola final. Serve também para a G2.
 ---
 ### P1 — 09/09
 **Introdução, Análise Léxica & Análise Sintática Descendente**

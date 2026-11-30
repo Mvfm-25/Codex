@@ -1,0 +1,113 @@
+# Métodos Numéricos — Materiais por Prova
+## Conteúdo de cada avaliação segundo o [Cronograma do Semestre](https://www.inf.pucrs.br/oliveira/metodos/cronograma.html)
+---
+### Avaliação
+- **$G1 = (P1 + P2 + MT) / 3$** — P1 em 01/10, P2 em 01/12. MT = média dos trabalhos.
+- **PS (03/12)** & **G2 (10/12)** — cobrem **todo** o conteúdo abaixo.
+- [Mapa de provas](./mapa-provas.md) — recorte aula a aula, desvios do cronograma e observações da prova-exemplo.
+---
+### Guias de estudo
+- [P1](./P1.md) — IEEE 754 & ponto flutuante, polinômios (Descartes, cotas, Horner), bissecção/secante/Newton/Aberth, Gauss/pivoteamento/LU/Jacobi/Seidel, mínimos quadrados (reta). G2 2026/1 (Q2–Q7) resolvida, exercícios sem resposta dos slides e da Lista 3 resolvidos, correções do gabarito da Lista 1 e 9 atividades com gabarito.
+- [P2](./P2.md) — Mínimos quadrados (linearização), Markov (convenção do JB × slides), interpolação de Newton & Lagrange, gradiente descendente, diferenciação automática progressiva & regressiva, Euler. G2 2026/1 (Q1) resolvida, gabaritos de integração/Lista 5 corrigidos e 9 atividades com gabarito.
+---
+### Prova exemplo
+- G2 2026/1 resolvida : [folha 1](../provas/p1-2026-2/G21.jpg) · [folha 2](../provas/p1-2026-2/G22.jpg) — 7 questões curtas sobre o semestre inteiro, com gabarito do professor. Q2–Q7 são conteúdo da P1; Q1 (interpolação) é da P2.
+- Material geral : [Lista de Exercícios (geral)](../atividades/lista.pdf) — cobre o semestre todo (cópia idêntica em `provas/p2/lista.pdf`). · [Lista no formato da prova 2026/2](../atividades/lista-2-prova.md) — três simulados de 7 questões copiando a estrutura da G2.
+---
+### P1 — 01/10
+**IEEE 754, Polinômios, Solução de Equações & Sistemas Lineares**
+- Padrão IEEE 754 (06/08 – 13/08)
+	- [Aula02-2](../aula02-2.md) — Mantissa, expoente e sinal, ordenação de floats como string, $\pm 0$, infinitos, NaN, subnormais e bias 127.
+	- [Aula04-2](../aula04-2.md) — Bits de exceção, modos de arredondamento, subnormais, registradores de 80 bits e epsilon de máquina.
+	- *Aula de 11/08 sem anotações.*
+	- 2026/1 : [Aula03](../aula03.md) — notação científica & binário · [Aula04](../aula04.md) — overflow/underflow, bits de guarda, FPU Status Word.
+	- [Slides — Aula 1 (matemática numérica & IEEE 754)](../atividades/Aula1-Métodos-numéricos.pdf)
+	- [Lista 1](<../atividades/Lista 1 de exercícios Métodos numéricos.pdf>) — conversão de bases, aritmética binária e representação em ponto flutuante.
+	- No Moodle (links externos) : "Experimente!", "Apresentação detalhada!", "Em português!" — simuladores e textos sobre IEEE 754.
+- Polinômios — propriedades das raízes (18/08 – 20/08)
+	- [Aula05-2](../aula05-2.md) — Grau & coeficientes, Taylor, Abel–Ruffini, raízes complexas, **Descartes**, cotas de **Cauchy & Lagrange**.
+	- [Aula06-2](../aula06-2.md) — Raízes complexas no plano, **Horner** e início da bissecção.
+	- 2026/1 : [Aula05](../aula05.md) — Taylor, Galois, Descartes · [Aula06](../aula06.md) — polinômios.
+	- [cotasEmJava](../atividades/atividadesDeCodigo/cotasEmJava.java) — cotas de raízes implementadas em Java.
+- Solução de equações — bissecção, secante, Newton & Aberth (25/08 – 10/09)
+	- [Aula08-2](../aula08-2.md) — Aula de exercícios (folhas de atividades).
+	- [Aula09-2](../aula09-2.md) — **Bissecção**, **secante** (convergência pela razão áurea) e **Newton** (convergência quadrática).
+	- [Aula10-2](../aula10-2.md) — **Aberth** : todas as raízes de uma vez, a partir de Weierstrass.
+	- *Aulas de 25/08 e 08/09 sem anotações.*
+	- 2026/1 : [Aula07](../aula07.md) — secantes · [Aula09](../aula09.md) — múltiplas raízes, fractal de Newton, Aberth · [Aula12](../aula12.md) — exercícios no laboratório.
+	- [Slides — Aula 2 (resolução de equações)](<../atividades/Aula 2-Métodos-Numéricos.pdf>) — Descartes, cotas, bissecção, secante, Newton.
+	- [Lista 2](../atividades/lista2-métodos-numéricos-nova.pdf) — Descartes, Lacuna/Huat, cota de Fujiwara, bissecção, Newton.
+	- [ExLab 1](../atividades/exlab1.pdf) — epsilon de máquina, Descartes, cotas, bissecção, Newton, Horner · resolvido em [Resolução dos ExLabs](../atividades/exlab-resolucao.md).
+- Sistemas lineares — modelagem, Gauss, Jacobi, Seidel & LU (15/09 – 29/09)
+	- [Aula14-2](../aula14-2.md) — Revisão de **Gauss-Jacobi**, **Gauss-Seidel** (que perdeu para o Jacobi), método em blocos da Agatha.
+	- [Aula15-2](../aula15-2.md) — **Decomposição LU** : substituição progressiva e regressiva para vários pontos de partida.
+	- [Aula17](../aula17.md) — Revisão pré-prova : de onde saem **L** e **U**, e como **mínimos quadrados** pode cair (ajuste de reta).
+	- *Aula de 15/09 sem anotações.*
+	- 2026/1 : [Aula14](../aula14.md) — Gauss · [Aula15](../aula15.md) — Gauss na prática, Lemmings de Zorg · [Aula16](../aula16.md) — Jacobi, dominância diagonal, raio espectral · [Aula19](../aula19.md) — LU.
+	- [Slides — Aula 3 (sistemas lineares)](../atividades/Aula3-métodos-numéricos.pdf)
+	- [Lista 3](<../atividades/Lista-3-métodos-numéricos-sistemas lineares.pdf>) — Gauss com pivoteamento parcial, V/F, Gauss-Seidel e convergência (com respostas).
+	- [ExLab 2](../atividades/exlab2.pdf) — modelagem do parquinho & eliminação de Gauss · resolvido em [Resolução dos ExLabs](../atividades/exlab-resolucao.md).
+- Mínimos quadrados — **dado antes da P1** (24/09), embora o cronograma o ponha na P2
+	- [Aula16-2](../aula16-2.md) — Equações normais para $ax^2 + bx + c + d\cos x$; modelos com $e^{bx}$ não geram sistema linear.
+	- Material completo na seção da P2.
+- Listas & simulados
+	- [Lista de Exercícios 2026/2](../atividades/lista-2.md) — objetivas + 5 questões com gabarito comentado (IEEE, polinômios, equações, sistemas, mínimos quadrados).
+	- [Lista no formato da prova 2026/2](../atividades/lista-2-prova.md) — três simulados de 7 questões.
+- Prova exemplo : G2 2026/1 (acima) — Q2 Descartes, Q3 custo da retrosubstituição, Q4 duas iterações de Jacobi, Q5 IEEE, Q6 LU, Q7 duas iterações de Newton.
+- **Dicas do JB :** a pergunta "quando a LU é vantajosa?" já caiu (resposta : vários vetores $b$ para a mesma $A$). Iterações são cobradas à mão, 1–2 passos.
+---
+### P2 — 01/12
+**Mínimos Quadrados, Cadeias de Markov, Interpolação, Otimização, Diferenciação Automática & Sistemas Dinâmicos**
+- Mínimos quadrados (06/10)
+	- [Aula16-2](../aula16-2.md) — Equações normais (dada em 24/09, antes da P1).
+	- 2026/1 : [Aula20](../aula20.md) — ajuste a nuvens de pontos, minimização do erro quadrático.
+	- [Slides — Aula 5 (ajuste de funções, MMQ)](<../atividades/Aula 5 – Ajuste de Funções - Critério dos Mínimos Quadrados.pdf>)
+	- [Lista 5](<../atividades/Lista 5- CMQ-Ajuste-de-funções.pdf>) — ajuste de funções (PDF escaneado).
+- Cadeias de Markov (08/10 – 29/10)
+	- [Aula22](../aula22.md) — Exercícios de Markov (15/10).
+	- [Aula22-2](../aula22-2.md) — Continuação dos exercícios de Markov (27/10).
+	- *Aulas de 06/10 e 08/10 sem anotações.*
+	- 2026/1 : [Aula21](../aula21.md) — matriz de transição e vetor de estados.
+	- [Slides — Aula 9 (cadeias de Markov)](<../atividades/Aula 9-Cadeias de Markov.pdf>)
+	- [ExLab 3](../atividades/exlab3.pdf) — cadeias de Markov e estados estacionários · resolvido em [Resolução dos ExLabs](../atividades/exlab-resolucao.md).
+	- [Resolução da lista — Markov em diante](../atividades/resolucao-markov-em-diante.md) — sorveteria, times, lobo-guará, dados, passeio aleatório.
+	- Trabalho 2026/2 : [album.py](../trabalhos/t2-2026-2/album.py) — probabilidade de completar o álbum por cadeia de Markov (entrega 15/10).
+	- Trabalho 2026/1 : [Enunciado do carrossel de processadores](../trabalhos/t1/t1.pdf) · [Relatório](../trabalhos/t1/relatorio.md) — estado estacionário por sistema linear.
+	- No Moodle (links externos) : "O que são cadeias de Markov?", editor de cadeias, "Modelando fenômenos com cadeias de Markov".
+- Interpolação — Newton & Lagrange (03/11 – 10/11)
+	- [Aula23-2](../aula23-2.md) — Dois métodos de interpolação e exemplo de **diferenças divididas** (29/10).
+	- [Aula25-2](../aula25-2.md) — **Lagrange** (03/11).
+	- 2026/1 : [Aula23](../aula23.md) — Newton · [Aula24](../aula24.md) — Lagrange.
+	- [Slides — Aula 4 (interpolação)](<../atividades/Aula4-Métodos-numéricos- INTERPOLAÇÃO.pdf>)
+	- [Lista 4](../atividades/Lista-4-Métodos-Numéricos-Interpolação.pdf) — interpolação, com respostas (PDF escaneado).
+	- [ExLab 4](../atividades/exlab4.pdf) — interpolação polinomial.
+	- [Resolução da lista — Interpolação](../atividades/resolucao-markov-em-diante.md) — parábola por 3 pontos, Newton em três ordenações.
+	- Trabalho 2026/1 : [Enunciado do obuseiro L117](../trabalhos/t2/t2.pdf) · [Relatório](../trabalhos/t2/relatorio.md) · [InterpolacaoNewton.java](../trabalhos/t2/InterpolacaoNewton.java)
+	- Prova exemplo : G2 2026/1, Q1 — três pontos colineares, o polinômio de menor grau é uma reta.
+- Otimização — 1D e gradiente descendente (12/11)
+	- [Aula26-2](../aula26-2.md) — Otimização e o método do gradiente (05/11).
+	- 2026/1 : [Aula25](../aula25.md) — mínimos locais × globais, gradiente descendente · [Aula27](../aula27.md) — aritmética intervalar e Branch & Bound.
+	- [Gradiente descendente (slides)](<../atividades/Gradiente descendente.pdf>)
+	- No Moodle (link externo) : "Usando otimização com IA".
+- Diferenciação automática — progressiva & regressiva (17/11 – 19/11)
+	- [Aula27-2](../aula27-2.md) — **Modo progressivo** (10/11).
+	- [Aula28-2](../aula28-2.md) — **Modo regressivo** (17/11).
+	- *Aula de 19/11 e exercícios de 24/11 sem anotações.*
+	- 2026/1 : [Aula26](../aula26.md) — modo regressivo, grafo de computação.
+	- [Slides — Aula 6 (diferenciação automática)](<../atividades/Aula 6 - Métodos Numéricos –diferenciação-automática.pdf>)
+	- [Gradientes, forward e backward (apresentação do JB)](../atividades/apres.pdf) — $f(x,y) = \cos(\sin x + 5 + xy)$ passo a passo.
+	- [Exercícios — Diferenciação automática](<../atividades/Exercícios de Métodos Numéricos - Diferenciação e integração.pdf>) — gradientes nos dois modos.
+	- [Resolução da lista — Diferenciação automática](../atividades/resolucao-markov-em-diante.md)
+	- No Moodle (links externos) : "Automatic differentiation is a subtle and central tool…", "Para a frente!", "Volta tudo!".
+- Sistemas dinâmicos (26/11)
+	- *Aula de 26/11 sem anotações.*
+	- 2026/1 : [Aula28](../aula28.md) — **Euler**, acúmulo de erro, ordem do método; Verlet e Yoshida.
+	- [Resolução da lista — Sistemas dinâmicos](../atividades/resolucao-markov-em-diante.md)
+	- No Moodle (links externos) : "O que eles são?", "Ou em vídeo?", "E no mundo real?", "A anatomia de um sistema dinâmico".
+---
+### Material complementar
+- [Adições IA](../IA/adicoes.md) · [Adições IA — 2026/2](../IA/adicoes-2.md) · [Dicionário de conceitos — 2026/2](../IA/dicionario-2.md)
+---
+### Lacunas
+- Aulas de 2026/2 sem nota : 04/08, 11/08, 25/08, 08/09, 15/09, 06/10, 08/10, 19/11, 24/11 & **26/11 (sistemas dinâmicos)**. As notas de 2026/1 cobrem os mesmos temas.
+- `lista.pdf` e os ExLabs 2–4 usam fonte sem texto extraível, e as Listas 4 e 5 são escaneadas : o cache de texto delas é inútil, então é preciso ler os PDFs.

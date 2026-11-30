@@ -38,9 +38,17 @@ de conteúdo à cadeira; mantenha a ordem e os elementos fixos.
 
 ---
 ## <k+2>. Gabarito
-<details><summary>A1</summary>
+> Cada resposta diz **qual receita do guia** foi usada e onde ela está nas notas e nos slides. Se
+> travar numa questão, volte à seção indicada antes de ler a solução inteira.
 
-<resposta completa, com o passo a passo; código em blocos ```code>
+<details><summary>A1 — <tema></summary>
+
+**Receita :** §1.1 (<técnica>), mesmo formato do exemplo da [AulaNN](../aulaNN.md) / slide <x>.
+
+(a) <passo a passo, dizendo de onde sai cada número e qual regra se aplica; erro comum apontado>
+<conferência : substituir de volta / outro método / teste de sanidade> ✔
+<interpretação : o que o resultado significa; ligação com §k ou com A3>
+(código em blocos ```code)
 </details>
 ```
 
@@ -55,4 +63,7 @@ de conteúdo à cadeira; mantenha a ordem e os elementos fixos.
   (c) pelo menos uma que combine dois tópicos.
 - Não copie exercícios resolvidos do material do professor; pode partir da mesma *ideia* com
   outra gramática/programa.
+- Gabarito: explicativo e auto-referencial (receita + §, porquê de cada passo, conferência, erro
+  comum, interpretação, remissão a outras atividades) — ver o item no `SKILL.md`. Um gabarito que
+  só lista resultados não está pronto.
 - Tom: didático e direto, em português, frases curtas; termos técnicos como o professor usa.
