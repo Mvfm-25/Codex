@@ -17,6 +17,8 @@
 | 4 | Kripke + LTL | §5.1, §5.2, §5.4 |
 | 5 | Português → CTL | §5.3 |
 
+As questões 4 e 5 têm, logo antes, uma seção **"Antes da Questão…"** com exemplos de cada operador (LTL e CTL) no próprio modelo da Q4.
+
 ---
 ## Questão 1 — Pré-condição mais fraca e implicações
 
@@ -280,6 +282,62 @@ $\ge 0$ pela invariante ($i \le |a|$) e cai 1 por volta (`i = i + 1`, $|a|$ fixo
 ✅ **Gabarito :** Variante $|a| - i$; Invariante $0 \le i \le |a| \land \forall j \in \mathbb{Z}\,(0 \le j < i \to a[j] \ne x)$.
 
 ---
+## Antes da Questão 4 — Exemplos de LTL no mesmo modelo
+
+> [!info] 📖 No guia
+> - **§5.1 Modelo de Kripke** e **§5.2 LTL**. Aqui os operadores aparecem um por um, no modelo da Q4, antes de resolver a questão.
+
+**Proposições.** Num modelo $M = \langle S, I, T, P, L \rangle$, $P$ é o conjunto de **proposições atômicas** e $L : S \to 2^P$ diz quais delas valem em cada estado. Quando a questão já dá o modelo, $P$ é exatamente o que aparece nos rótulos. Não se inventa outra. Na Q4, $P = \{a, b\}$.
+- O que **não** está no rótulo é **falso** ali : em $s_1 = \{a\}$ vale $a$ e vale $\lnot b$.
+- As fórmulas, ao contrário, são infinitas : montam-se com as proposições de $P$, os conectivos ($\lnot, \land, \lor, \to$) e os operadores temporais ($X, F, G, U$). Na prova, avalie só as que o enunciado pede.
+
+**Os dois caminhos** (um por estado inicial, porque cada estado tem um único sucessor) :
+
+| posição | 0 | 1 | 2 | 3 | 4 | … |
+|---|---|---|---|---|---|---|
+| de $s_3$ | $s_3\ \{a,b\}$ | $s_1\ \{a\}$ | $s_2\ \{a\}$ | $s_3\ \{a,b\}$ | $s_1\ \{a\}$ | ciclo |
+| de $s_4$ | $s_4\ \{b\}$ | $s_2\ \{a\}$ | $s_3\ \{a,b\}$ | $s_1\ \{a\}$ | $s_2\ \{a\}$ | ciclo |
+
+### $X$ — "no próximo estado" (olha a posição 1)
+| Fórmula | $s_3$ | $s_4$ | Por quê |
+|---|---|---|---|
+| $X\,b$ | F | F | as posições 1 são $s_1$ e $s_2$, nenhum com $b$ |
+| $X\,\lnot b$ | V | V | o mesmo, ao contrário |
+| $X\,X\,b$ | F | **V** | posição 2 : $s_2\ \{a\}$ contra $s_3\ \{a,b\}$ |
+
+### $F$ — "em algum momento" (basta uma posição)
+| Fórmula | $s_3$ | $s_4$ | Por quê |
+|---|---|---|---|
+| $F\,b$ | V | V | $b$ já vale na posição 0 |
+| $F(a \land b)$ | V | V | $s_3$ aparece nos dois caminhos (posições 0 e 2) |
+| $F\,\lnot a$ | **F** | V | o ciclo inteiro tem $a$; só $s_4$ não tem |
+
+### $G$ — "sempre" (todas as posições)
+| Fórmula | $s_3$ | $s_4$ | Por quê |
+|---|---|---|---|
+| $G\,a$ | V | **F** | $s_4$, na posição 0, não tem $a$ |
+| $G(a \lor b)$ | V | V | todo estado tem $a$ ou $b$ |
+| $G(b \to X\,a)$ | V | V | depois de todo estado com $b$ ($s_3$, $s_4$) vem um com $a$ |
+
+### $U$ — "$\varphi$ até $\psi$" ($\psi$ acontece, e $\varphi$ vale em todas as posições antes)
+| Fórmula | $s_3$ | $s_4$ | Por quê |
+|---|---|---|---|
+| $a\,U\,b$ | V | V | $b$ já vale na posição 0 : verdadeira na hora |
+| $a\,U\,\lnot a$ | **F** | V | de $s_3$ o $\lnot a$ nunca chega; de $s_4$ já vale na posição 0 |
+| $a\,U\,(a \land b)$ | V | **F** | $s_3$ já é $\{a,b\}$; $s_4$ não tem nem $a$ nem $a \land b$ |
+| $X(a\,U\,b)$ | V | V | $s_3$ : $s_1\{a\}, s_2\{a\}$, depois $s_3$ com $b$. $s_4$ : $s_2\{a\}$, depois $s_3$ com $b$ |
+
+### Combinações clássicas
+| Fórmula | Leitura | $s_3$ | $s_4$ | Por quê |
+|---|---|---|---|---|
+| $G\,F\,b$ | $b$ infinitas vezes | V | V | $s_3$ está no ciclo |
+| $F\,G\,a$ | a partir de algum ponto, $a$ sempre | V | V | $s_4$ fica para trás e o ciclo só tem estados com $a$ |
+| $F\,G\,b$ | a partir de algum ponto, $b$ sempre | F | F | $s_1$ e $s_2$ estão no ciclo sem $b$ |
+
+> [!note] Linhas em negrito
+> São as que separam os dois caminhos, quase sempre por causa de $s_4$, o único estado sem $a$. Como em LTL $M \models \varphi$ exige **todos** os caminhos a partir dos iniciais, essas fórmulas são **falsas no modelo**.
+
+---
 ## Questão 4 — Modelo de Kripke e LTL
 
 > [!info] 📖 No guia
@@ -342,6 +400,81 @@ Observação que decide quase tudo : **todo estado do ciclo tem $a$**. Só $s_4$
 > [!danger] Erro comum (§5.4)
 > - Ler LTL "em algum caminho". Em LTL, $M, s \models f$ quer dizer **todos** os caminhos. Aqui não faz diferença (há um caminho só), mas num modelo com ramificação faz.
 > - Achar que $G(b\,U\,a)$ exige $b$ sempre. Não : $\varphi\,U\,\psi$ não fala de $\varphi$ quando $\psi$ já vale.
+
+---
+## Antes da Questão 5 — Exemplos de CTL no modelo da Q4
+
+> [!info] 📖 No guia
+> - **§5.3 CTL**. Os mesmos operadores, agora com quantificador de caminho : **E** ("existe um caminho") e **A** ("todos os caminhos").
+
+> [!warning] No modelo da Q4, E e A coincidem
+> Cada estado tem um único sucessor ($s_1 \to s_2$, $s_2 \to s_3$, $s_3 \to s_1$, $s_4 \to s_2$) : de cada estado sai **um só** caminho, e "existe um" é o mesmo que "todos". Por isso as tabelas alternam E e A. A diferença aparece no modelo modificado, no fim desta seção.
+
+### $EX$ / $AX$ — "no próximo estado"
+| Fórmula | $s_3$ | $s_4$ | Por quê |
+|---|---|---|---|
+| $AX\,a$ | V | V | os sucessores ($s_1$, $s_2$) têm $a$ |
+| $EX\,b$ | F | F | nenhum sucessor tem $b$ |
+| $EX\,EX\,b$ | F | **V** | dois passos : $s_2\ \{a\}$ contra $s_3\ \{a,b\}$ |
+
+### $EF$ / $AF$ — "em algum momento"
+| Fórmula | $s_3$ | $s_4$ | Por quê |
+|---|---|---|---|
+| $EF\,b$ | V | V | $b$ já vale no próprio estado |
+| $AF(a \land b)$ | V | V | os dois caminhos passam por $s_3$ |
+| $EF\,\lnot a$ | **F** | V | de $s_3$ só se alcança o ciclo, onde todo estado tem $a$ |
+
+### $EG$ / $AG$ — "sempre"
+| Fórmula | $s_3$ | $s_4$ | Por quê |
+|---|---|---|---|
+| $AG\,a$ | V | **F** | $s_4$ não tem $a$ |
+| $EG\,a$ | V | **F** | mesmo motivo (só há um caminho) |
+| $AG(a \lor b)$ | V | V | todo estado alcançável tem $a$ ou $b$ |
+| $AG(b \to AX\,a)$ | V | V | depois de todo estado com $b$ vem um com $a$ |
+
+### $E[\varphi\,U\,\psi]$ / $A[\varphi\,U\,\psi]$ — "$\varphi$ até $\psi$"
+| Fórmula | $s_3$ | $s_4$ | Por quê |
+|---|---|---|---|
+| $E[a\,U\,b]$ | V | V | $b$ já vale no estado inicial |
+| $A[a\,U\,\lnot a]$ | **F** | V | de $s_3$ o $\lnot a$ nunca chega; $s_4$ já é $\lnot a$ |
+| $A[a\,U\,(a \land b)]$ | V | **F** | $s_4$ não tem nem $a$ nem $a \land b$ |
+| $AX\,A[a\,U\,b]$ | V | V | depois do primeiro passo, estados com $a$ até $s_3$, que tem $b$ |
+
+### Combinações clássicas
+| Fórmula | Leitura | $s_3$ | $s_4$ | Por quê |
+|---|---|---|---|---|
+| $AG\,AF\,b$ | $b$ infinitas vezes | V | V | de todo estado alcançável se volta a $s_3$ |
+| $AG\,EF\,b$ | de qualquer ponto **dá** para chegar a $b$ | V | V | $s_3$ é alcançável de todo estado |
+| $AF\,AG\,a$ | a partir de algum ponto, sempre $a$ | V | V | ao entrar no ciclo, $a$ vale para sempre |
+| $AG\,EF\,\lnot a$ | sempre dá para voltar a $\lnot a$ | F | F | depois de sair de $s_4$ não há volta |
+
+### Onde E e A se separam
+Acrescente a transição $s_3 \to s_4$. Agora $s_3$ tem dois sucessores, $s_1$ e $s_4$ :
+
+| Fórmula | $s_3$ | Por quê |
+|---|---|---|
+| $EX\,\lnot a$ | V | o sucessor $s_4$ é $\lnot a$ |
+| $AX\,\lnot a$ | **F** | o sucessor $s_1$ tem $a$ |
+| $EG\,a$ | V | o caminho $s_3 s_1 s_2 s_3 \dots$ nunca sai do ciclo |
+| $AG\,a$ | **F** | existe um caminho que passa por $s_4$ |
+| $EF\,\lnot a$ | V | dá para ir até $s_4$ |
+| $AF\,\lnot a$ | **F** | o caminho que fica no ciclo nunca encontra $\lnot a$ |
+
+Para conferir : em **E**, procure **um** caminho que satisfaça; em **A**, procure **um** caminho que viole. Se não houver, é verdadeira.
+
+### Ligação com a Q5 : os padrões dela aplicados a este modelo
+A Q5 usa os mesmos operadores, mas em outro formato : a propriedade vai dentro de $AG(\,x \Rightarrow \dots)$, isto é, "**sempre que** $x$ acontecer…". As tabelas acima, ao contrário, olham quase sempre só a partir do estado inicial. Trocando $x, y, aberta, requisição$ por $a$ e $b$ :
+
+| Padrão da Q5 | Instância no modelo | $s_3$ | $s_4$ | Por quê |
+|---|---|---|---|---|
+| (a) $\lnot EF(x \land y) \land EF\,x \land EF\,y$ | $\lnot EF(a \land b) \land EF\,a \land EF\,b$ | F | F | $s_3 = \{a,b\}$ é alcançável : "não ao mesmo tempo" falha |
+| (b) $AG(x \Rightarrow AX\,AG\,\lnot x)$ | $AG(b \Rightarrow AX\,AG\,\lnot b)$ | F | F | $b$ volta a acontecer ($s_3$ está no ciclo) |
+| (b) $AG(x \Rightarrow AX\,AG\,\lnot x)$ | $AG(\lnot a \Rightarrow AX\,AG\,a)$ | V | V | $\lnot a$ ocorre uma vez ($s_4$) e nunca mais; de $s_3$ é vacuamente verdadeira |
+| (c) $AG(x \Rightarrow A[x\,U\,y])$ | $AG(b \Rightarrow A[b\,U\,a])$ | V | V | em $s_3$, $a$ já vale; em $s_4$, $b$ segura até $s_2$, que tem $a$ |
+| (c) $AG(x \Rightarrow A[x\,U\,y])$ | $AG(a \Rightarrow A[a\,U\,b])$ | V | V | de $s_1$ e $s_2$, $a$ segura até $s_3$, que tem $b$; em $s_3$, $b$ já vale |
+
+> [!danger] Erro comum
+> Escrever "nunca mais" como $\lnot a \land AX\,AG\,a$. Isso só confere o estado **inicial**. A forma da prova é $AG(\lnot a \Rightarrow AX\,AG\,a)$ : **sempre que** $\lnot a$ ocorrer, ele não volta. Quando a frase diz "se / quando $x$ acontecer…", envolva em $AG(x \Rightarrow \dots)$.
 
 ---
 ## Questão 5 — Português → CTL
