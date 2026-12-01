@@ -8,7 +8,7 @@
 ---
 ### Guias de estudo
 - [P1](./P1.md) — IEEE 754 & ponto flutuante, polinômios (Descartes, cotas, Horner), bissecção/secante/Newton/Aberth, Gauss/pivoteamento/LU/Jacobi/Seidel, mínimos quadrados (reta). G2 2026/1 (Q2–Q7) resolvida, exercícios sem resposta dos slides e da Lista 3 resolvidos, correções do gabarito da Lista 1 e 9 atividades com gabarito.
-- [P2](./P2.md) — Mínimos quadrados (linearização), Markov (convenção do JB × slides), interpolação de Newton & Lagrange, gradiente descendente, diferenciação automática progressiva & regressiva, Euler. G2 2026/1 (Q1) resolvida, gabaritos de integração/Lista 5 corrigidos e 9 atividades com gabarito.
+- [P2](./P2.md) — Mínimos quadrados (linearização), Markov (convenção do JB × slides), interpolação de Newton & Lagrange, gradiente descendente, diferenciação automática progressiva & regressiva, Euler. G2 2026/1 (Q1) resolvida, gabaritos de integração/Lista 5 e erros dos slides de Markov corrigidos, TL;DR por seção e 11 atividades com gabarito.
 ---
 ### Prova exemplo
 - G2 2026/1 resolvida : [folha 1](../provas/p1-2026-2/G21.jpg) · [folha 2](../provas/p1-2026-2/G22.jpg) — 7 questões curtas sobre o semestre inteiro, com gabarito do professor. Q2–Q7 são conteúdo da P1; Q1 (interpolação) é da P2.

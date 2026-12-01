@@ -6,32 +6,32 @@
       {
         "id": "3ff59ce58cf50d92",
         "type": "tabs",
-        "dimension": 41.2046908315565,
+        "dimension": 46.17299315494711,
         "children": [
           {
             "id": "c8b0f9fde1056885",
             "type": "leaf",
             "state": {
-              "type": "pdf",
-              "state": {
-                "file": "PUC/mn/provas/p2/lista.pdf"
-              },
-              "icon": "lucide-file-text",
-              "title": "lista"
-            }
-          },
-          {
-            "id": "b485305c619c292a",
-            "type": "leaf",
-            "state": {
               "type": "markdown",
               "state": {
-                "file": "PUC/cc/materiais/PS.md",
+                "file": "PUC/mf/materiais/P2.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "PS"
+              "title": "P2"
+            }
+          },
+          {
+            "id": "800a0401598b6f12",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "PUC/mf/atividades/revisao_p2_gabarito.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "revisao_p2_gabarito"
             }
           }
         ],
@@ -40,7 +40,7 @@
       {
         "id": "cefce8b82ed7c07b",
         "type": "tabs",
-        "dimension": 58.7953091684435,
+        "dimension": 53.82700684505289,
         "children": [
           {
             "id": "ba0e68bf1633a1d7",
@@ -60,26 +60,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "PUC/cc/materiais/PS.md",
+                "file": "PUC/mf/atividades/revisao_p2_resolucao.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "PS"
-            }
-          },
-          {
-            "id": "17fe7ff3b04d62c6",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "PUC/cc/materiais/P2.md",
-                "mode": "preview",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "P2"
+              "title": "revisao_p2_resolucao"
             }
           },
           {
@@ -88,16 +74,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "PUC/cc/materiais/P1.md",
+                "file": "PUC/mf/aula26.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "P1"
+              "title": "aula26"
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -174,8 +160,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 268.5,
-    "collapsed": true
+    "width": 268.5
   },
   "right": {
     "id": "be6780eba34e47bd",
@@ -283,20 +268,31 @@
       "pexels-banner:🚩 Pixel Banner Menu": false
     }
   },
-  "active": "ffeaa2881372f6cf",
+  "active": "5ecf7eb4cf49fa89",
   "lastOpenFiles": [
-    "PUC/cc/materiais/P2.md",
+    "PUC/mf/atividades/revisao_p2_gabarito.pdf",
+    "PUC/mf/atividades/revisao_p2_resolucao.md",
+    "PUC/mn/materiais/P1.md.tmp.21268.c4344385f9be",
+    "PUC/mf/materiais/P2.md.tmp.21268.7045b3a0b757",
+    "PUC/mn/atividades/lista-resolucao.md.tmp.21268.ac7b689c036e",
+    "PUC/mn/atividades/lista-resolucao.md",
+    "PUC/mn/atividades/lista-resolucao.md.tmp.21268.8fb8307fed5d",
+    "PUC/mf/atividades/revisao_p2_resolucao.md.tmp.21268.82291441ee89",
+    "PUC/mn/atividades/lista-2-prova.md",
+    "PUC/mn/atividades/Lista-3-métodos-numéricos-sistemas lineares.pdf",
+    "PUC/mn/atividades/lista-2.md",
+    "PUC/mn/atividades/Lista 5- CMQ-Ajuste-de-funções.pdf",
+    "PUC/mn/atividades/Gradiente descendente.pdf",
+    "PUC/mn/atividades/lista.pdf",
+    "PUC/mf/materiais/P2.md",
+    "PUC/mn/materiais/Pzz_orig.md",
     "PUC/cc/materiais/PS.md",
-    "PUC/cc/materiais/P3.md.tmp.51580.bd1a2d584fe6",
-    "PUC/cc/materiais/P3.md.tmp.51580.ce32fb12ee27",
-    "PUC/cc/materiais/P3.md.tmp.51580.e5c310e95c8a",
-    "PUC/cc/materiais/P3.md.tmp.51580.0163d62266f3",
-    "PUC/cc/materiais/P3.md.tmp.51580.c36e2ff15c8a",
-    "PUC/cc/materiais/P3.md.tmp.51580.0e95c47b88c7",
-    "PUC/cc/materiais/P3.md.tmp.51580.f7e991a74670",
-    "PUC/cc/materiais/P3.md.tmp.51580.a799113e9d7c",
-    "PUC/cc/materiais/P3.md.tmp.51580.f8c5e1db5dd6",
-    "PUC/cc/materiais/P3.md.tmp.51580.4cff794156e9",
+    "PUC/mf/aula26.md",
+    "PUC/cc/materiais/P2.md",
+    "PUC/mf/aula25.md",
+    "PUC/mf/aula28.md",
+    "PUC/mf/materiais/P1.md",
+    "PUC/cc/materiais/P1.md",
     "PUC/assets/cc-p3-oo-tabelas.excalidraw.md",
     "PUC/assets/cc-p3-g5-pilha.excalidraw.md",
     "PUC/assets/cc-p3-controle.excalidraw.md",
@@ -309,18 +305,6 @@
     "PUC/assets/cc-p1-asdr-chamadas.excalidraw.md",
     "PUC/assets/cc-p1-afd-scanner.excalidraw.md",
     "PUC/assets/cc-p1-a2-arvores.excalidraw.md",
-    "PUC/assets/cc-p1-a1-afds.excalidraw.md",
-    "PUC/cc/materiais/P1.md",
-    "PUC/assets/cc-ps-tres-pilhas.excalidraw.md",
-    "PUC/assets/cc-ps-s8-quadros.excalidraw.md",
-    "PUC/assets/cc-ps-s5-arvore.excalidraw.md",
-    "PUC/assets/cc-ps-s4-lalr.excalidraw.md",
-    "PUC/assets/cc-ps-pipeline.excalidraw.md",
-    "PUC/assets/cc-ps-dangling-else.excalidraw.md",
-    "PUC/mn/materiais/P2.md",
-    "PUC/assets/regressiva-b7.excalidraw.md",
-    "PUC/assets/markov-b4-chapman.excalidraw.md",
-    "PUC/ss/materiais/P2.md",
     "PUC/assets/arquetipos.png",
     "PUC/assets/passo_final_mesmo.png",
     "PUC/assets/passo_final.png",
