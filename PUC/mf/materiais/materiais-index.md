@@ -10,6 +10,7 @@
 ### Guias de estudo
 - [P1](./P1.md) — Especificação em lógica de predicados, conjuntos indutivos, equações recursivas (ℕ, listas, árvores), recursão na cauda, provas por indução e indução estrutural, Isabelle. P1 real (Q1–Q4) e Revisão para P1 comentadas + 9 atividades com gabarito.
 - [P2](./P2.md) — Triplas e cálculo de Floyd-Hoare, invariantes de laço, correção parcial/total e terminação, Dafny (arrays, sequências, multiconjuntos, classes com `Valid`/`Repr`), Kripke, LTL, CTL, NuSMV. Revisão para P2 resolvida com o raciocínio, listas sem gabarito (Dafny 5, NuSMV) resolvidas + 11 atividades com gabarito.
+- [G2 / PS](./G2.md) — Revisão do semestre inteiro : formato provável, folha de consulta por tópico (remete a P1 §x / P2 §x), pontes entre as duas metades, pegadinhas, banco de V/F e uma rota de estudo até 10/12. Inclui 3 simulados novos de 5 dissertativas cada, com gabarito explicativo.
 ---
 ### P1 — 22/09
 **Especificação, Conjuntos Indutivos, Equações Recursivas, Provas por Indução & Isabelle**
@@ -92,7 +93,7 @@
 	- [Exemplos NuSMV](../atividades/exemplosNusmv.zip) · [Exercícios — NuXMV/NuSMV/Fasten](../atividades/ExerciciosNusmv.pdf) (sem respostas no Moodle; Q1–Q3 resolvidas no [guia da P2](./P2.md))
 	- No Moodle (links externos) : FASTEN, NuXMV, NuSMV, Spin, TLA+, Alloy, P, Kani, Groove; tutorial NuSMV/NuXMV.
 	- *Aulas de 12/11, 17/11, 19/11 e 24/11 sem anotações.*
-- Revisão (26/11) — [Exercícios para P2](../provas/p2/revisao_p2.pdf) · [respostas](../atividades/revisao_p2_gabarito.pdf)
+- Revisão (26/11) — [Aula28](../aula28.md) (revisão em aula : Q1 e Q2) · [Exercícios para P2](../provas/p2/revisao_p2.pdf) · [respostas](../atividades/revisao_p2_gabarito.pdf)
 - Trabalho 2 (entrega 26/11) — classe `DequeCircular` em Dafny sobre array circular : [enunciado](../atividades/t2_2026_2.pdf)
 - **Dicas do Júlio :** "Na prova, as listinhas vão ser a base. Só não vai cobrar a sintaxe do Dafny" ([Aula26](../aula26.md)). Questões no estilo ContaCorrente : invariante da classe + pré/pós de cada método.
 - Prova exemplo : a Revisão para P2 — wp de Hoare, `sqr` (invariante, variante, cauda), `pertence`, Kripke + LTL, CTL. Sem questão de classes Dafny.
